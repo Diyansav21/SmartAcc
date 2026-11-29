@@ -215,16 +215,24 @@ const CUSTOMER_REVIEWS = [
 ];
 
 /* Изпращане през Formspree: връща {ok:true} или {ok:false,msg}; грешката се вижда и в конзолата (F12) */
-const w3on=()=>FORM_ENDPOINT&&!FORM_ENDPOINT.includes("https://formspree.io/f/maeozwob");
+const w3on=()=>FORM_ENDPOINT&&!FORM_ENDPOINT.includes("YOUR_FORM_ID");
 async function w3(fields){
  const {subject,...rest}=fields;
  const em=[fields["Имейл"],fields["Контакт"]].find(x=>x&&/^\S+@\S+\.\S+$/.test(x));
+ const data={_subject:subject,...(em?{email:em}:{}),...rest};
+ const url=FORM_ENDPOINT.trim();
  try{
-  const r=await fetch(FORM_ENDPOINT.trim(),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subject,...(em?{email:em}:{}),...rest})});
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});
   const d=await r.json().catch(()=>({}));
   if(r.ok)return{ok:true};
-  console.error("Formspree отказ:",r.status,d);return{ok:false,msg:(d.errors&&d.errors.map(e=>e.message).join(", "))||d.error||("код "+r.status)};
- }catch(e){console.error("Formspree мрежова грешка:",e);return{ok:false,msg:"няма връзка със сървъра"}}
+  console.error("Formspree отказ:",r.status,d);
+  return{ok:false,msg:(d.errors&&d.errors.map(e=>e.message).join(", "))||d.error||("код "+r.status)};
+ }catch(e){
+  console.warn("Formspree AJAX неуспешен, пробвам стандартно изпращане:",e);
+  try{await fetch(url,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)});return{ok:true}}
+  catch(e2){console.error("Formspree мрежова грешка:",e2);
+   return{ok:false,msg:location.protocol==="file:"?"сайтът е отворен като файл, отвори го през адреса му":"заявката е блокирана: изключи рекламен блокер, VPN или антивирус"}}
+ }
 }
 /* ============ ПОМОЩНИ ============ */
 const I=n=>`<svg class="i"><use href="#s-${n}"/></svg>`;
