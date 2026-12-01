@@ -28,12 +28,13 @@ const PRODUCTS = [
   features:["Бързо зареждане с адаптер USB-C 20W.", "Зареждане и пренос на данни.", "За iPhone и iPad с Lightning порт.", "Дължина 1 метър."]}
 ];
 
+ 
+const CUSTOMER_REVIEWS = [
+ // ---- 4 СЛОТА САМО ТЕКСТ (попълни text, за да се покажат) ----
  {type:"text",name:"Милена В.",city:"",product:"Слушалки Pro 3",rating:5,date:"",text:"Прекрасно качество и звук, за цената си това са най-добрите слушалки на пазара. Силно препоръчвам!"},
  {type:"text",name:"Иванина Н.",city:"",product:"Слушалки Pro 2",rating:5,date:"",text:"Изключително любезни и учтиви хора. Слушалките са страхотни и работят изключително перфектно. Препоръчвам с две ръце! ❤️"},
  {type:"text",name:"Никола М.",city:"",product:"Слушалки Pro ",rating:5,date:"",text:"Много добро отношение и коректност! Бърза комуникация, всичко беше точно и останах доволен. Препоръчвам!"},
  {type:"text",name:"Емилия Я.",city:"",product:"Слушалки Pro 3",rating:5,date:"",text:"Много съм доволна от слушалките. Препоръчвам!"},
-const CUSTOMER_REVIEWS = [
- // ---- 4 СЛОТА САМО ТЕКСТ (попълни text, за да се покажат) ----
  {type:"text",name:"",city:"",product:"Слушалки Pro 2",rating:5,date:"",text:""},
  {type:"text",name:"",city:"",product:"Слушалки Pro 3",rating:5,date:"",text:""},
  {type:"text",name:"",city:"",product:"Смарт часовник Ultra 2",rating:5,date:"",text:""},
