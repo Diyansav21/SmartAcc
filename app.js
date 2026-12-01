@@ -28,12 +28,10 @@ const PRODUCTS = [
   features:["Бързо зареждане с адаптер USB-C 20W.", "Зареждане и пренос на данни.", "За iPhone и iPad с Lightning порт.", "Дължина 1 метър."]}
 ];
 
-/* ============ ОТЗИВИ ============
-   Два вида карти:
-   • type:"text"  – само текст. Празен text:"" = картата не се показва. За нов отзив попълни name, city, product, rating, date, text.
-   • type:"photo" – само снимка (скрийншот или снимка от клиент). Сложи файла в images/ и напиши пътя в image.
-     Ако файлът не съществува, картата не се показва. Нов отзив за 10 секунди: копирай ред, смени image/name.
-   Показват се в реда, в който са тук. */
+ {type:"text",name:"Милена В.",city:"",product:"Слушалки Pro 3",rating:5,date:"",text:"Прекрасно качество и звук, за цената си това са най-добрите слушалки на пазара. Силно препоръчвам!"},
+ {type:"text",name:"Иванина Н.",city:"",product:"Слушалки Pro 2",rating:5,date:"",text:"Изключително любезни и учтиви хора. Слушалките са страхотни и работят изключително перфектно. Препоръчвам с две ръце! ❤️"},
+ {type:"text",name:"Никола М.",city:"",product:"Слушалки Pro ",rating:5,date:"",text:"Много добро отношение и коректност! Бърза комуникация, всичко беше точно и останах доволен. Препоръчвам!"},
+ {type:"text",name:"Емилия Я.",city:"",product:"Слушалки Pro 3",rating:5,date:"",text:"Много съм доволна от слушалките. Препоръчвам!"},
 const CUSTOMER_REVIEWS = [
  // ---- 4 СЛОТА САМО ТЕКСТ (попълни text, за да се покажат) ----
  {type:"text",name:"",city:"",product:"Слушалки Pro 2",rating:5,date:"",text:""},
@@ -45,6 +43,7 @@ const CUSTOMER_REVIEWS = [
  {type:"photo",name:"Доволен клиент",city:"",product:"Слушалки Pro 3",rating:5,date:"",image:"images/client-2.jpg"},
  {type:"photo",name:"Доволен клиент",city:"",product:"Смарт часовник Ultra 2",rating:5,date:"",image:"images/client-3.jpg"},
  {type:"photo",name:"Доволен клиент",city:"",product:"Зареждане и батерии",rating:5,date:"",image:"images/client-4.jpg"}
+ {type:"photo",name:"Доволен клиент",city:"",product:"Зареждане и батерии",rating:5,date:"",image:"images/client-5.jpg"}
 ];
 
 /* Изпращане през Formspree: връща {ok:true} или {ok:false,msg}; грешката се вижда и в конзолата (F12) */
