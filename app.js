@@ -43,7 +43,7 @@ const CUSTOMER_REVIEWS = [
  {type:"photo",name:"Доволен клиент",city:"",product:"Слушалки Pro 2",rating:5,date:"",image:"images/client-1.jpg"},
  {type:"photo",name:"Доволен клиент",city:"",product:"Слушалки Pro 3",rating:5,date:"",image:"images/client-2.jpg"},
  {type:"photo",name:"Доволен клиент",city:"",product:"Смарт часовник Ultra 2",rating:5,date:"",image:"images/client-3.jpg"},
- {type:"photo",name:"Доволен клиент",city:"",product:"Зареждане и батерии",rating:5,date:"",image:"images/client-4.jpg"}
+ {type:"photo",name:"Доволен клиент",city:"",product:"Зареждане и батерии",rating:5,date:"",image:"images/client-4.jpg"},
  {type:"photo",name:"Доволен клиент",city:"",product:"Зареждане и батерии",rating:5,date:"",image:"images/client-5.jpg"}
 ];
 
